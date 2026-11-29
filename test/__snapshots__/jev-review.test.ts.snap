@@ -57,6 +57,30 @@ exports[`JEV_REVIEW_QUESTIONS > matches the enabled question set snapshot (wordi
   {
     "claim": {
       "criteria": {
+        "none": "No point gives a reason to accept the claim",
+        "one": "Exactly one point gives a reason to accept the claim",
+        "two_or_more": "Two or more points each give a reason to accept the claim",
+      },
+      "instructions": "How many of the points in \`support\` give a reason for \`claim\`, rather than against it or neither? Count only the top-level items, or the items inside a grouping heading such as "Pros" or "Cons"; a heading is not a point, and sub-points are not counted separately.",
+      "type": "choice",
+    },
+    "idea": {
+      "criteria": {
+        "none": "No point gives a reason to accept the idea",
+        "one": "Exactly one point gives a reason to accept the idea",
+        "two_or_more": "Two or more points each give a reason to accept the idea",
+      },
+      "instructions": "How many of the points in \`support\` give a reason for \`idea\`, rather than against it or neither? Count only the top-level items, or the items inside a grouping heading such as "Pros" or "Cons"; a heading is not a point, and sub-points are not counted separately.",
+      "type": "choice",
+    },
+    "key": "points_for",
+    "kind": "rubric",
+    "minSupporting": 2,
+    "polarity": "none",
+  },
+  {
+    "claim": {
+      "criteria": {
         "false": "At least one item that has sub-points is not backed by them: they are background, off topic, or repeat it",
         "true": "Every item that has sub-points is backed by them, or is only a heading",
       },
@@ -129,18 +153,18 @@ exports[`JEV_REVIEW_QUESTIONS > matches the enabled question set snapshot (wordi
   {
     "claim": {
       "criteria": {
-        "false": "The only bad outcomes mentioned belong to rejecting the claim or to an alternative, or there are none",
-        "true": "At least one cost, risk, objection or limiting condition of the claim itself is written out, as a statement or as a question that raises it",
+        "false": "There are none, or the only bad outcomes mentioned belong to rejecting the claim or to an alternative, or a disagreement is noted with no reason given",
+        "true": "At least one cost, risk, objection, opposing view or limiting condition of the claim itself is written out, at any depth, as a statement or as a question that raises it",
       },
-      "instructions": "Does \`claim\` or any item in \`support\` mention a cost or risk of what \`claim\` proposes, an objection to \`claim\`, or a situation in which it would not work or hold? Bad outcomes of rejecting \`claim\`, or of an alternative to it, do not count.",
+      "instructions": "Look at \`claim\` and every item in \`support\`, including sub-points nested in an item's own \`support\`. Does any of them raise a cost or risk of what \`claim\` proposes, an objection or opposing view on \`claim\`, or a situation in which it would not work or hold? An opposing view counts when it gives a reason against \`claim\`; only noting that some people disagree does not. Bad outcomes of rejecting \`claim\`, or of an alternative to it, do not count.",
       "type": "noul",
     },
     "idea": {
       "criteria": {
-        "false": "The only bad outcomes mentioned belong to rejecting the idea or to an alternative, or there are none",
-        "true": "At least one cost, risk, objection or limiting condition of the idea itself is written out, as a statement or as a question that raises it",
+        "false": "There are none, or the only bad outcomes mentioned belong to rejecting the idea or to an alternative, or a disagreement is noted with no reason given",
+        "true": "At least one cost, risk, objection, opposing view or limiting condition of the idea itself is written out, at any depth, as a statement or as a question that raises it",
       },
-      "instructions": "Does \`idea\` or any item in \`support\` mention a cost or risk of what \`idea\` proposes, an objection to \`idea\`, or a situation in which it would not work or hold? Bad outcomes of rejecting \`idea\`, or of an alternative to it, do not count.",
+      "instructions": "Look at \`idea\` and every item in \`support\`, including sub-points nested in an item's own \`support\`. Does any of them raise a cost or risk of what \`idea\` proposes, an objection or opposing view on \`idea\`, or a situation in which it would not work or hold? An opposing view counts when it gives a reason against \`idea\`; only noting that some people disagree does not. Bad outcomes of rejecting \`idea\`, or of an alternative to it, do not count.",
       "type": "noul",
     },
     "key": "considers_downside",

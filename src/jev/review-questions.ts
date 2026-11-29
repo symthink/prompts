@@ -111,6 +111,26 @@ export const JEV_REVIEW_QUESTIONS: readonly ReviewQuestionEntry[] = [
     }),
   },
   {
+    // 4.1.0. How many points argue for the subject. A counterpoint is a point but not a reason, so the
+    // app's two-reason rule reads this instead of the point count. Options are fixed: `none`, `one`,
+    // `two_or_more`. Probes: one pro and one counterpoint read `one` (0.89 to 1.00); a cost only in a
+    // sub-point did not lower `two_or_more` (0.97). Under Pros/Cons headings, `one` at 0.73.
+    key: 'points_for',
+    polarity: 'none',
+    kind: 'rubric',
+    enabled: true,
+    minSupporting: 2,
+    question: ({ subject }) => ({
+      type: 'choice',
+      instructions: `How many of the points in \`support\` give a reason for \`${subject}\`, rather than against it or neither? Count only the top-level items, or the items inside a grouping heading such as "Pros" or "Cons"; a heading is not a point, and sub-points are not counted separately.`,
+      criteria: {
+        none: `No point gives a reason to accept the ${subject}`,
+        one: `Exactly one point gives a reason to accept the ${subject}`,
+        two_or_more: `Two or more points each give a reason to accept the ${subject}`,
+      },
+    }),
+  },
+  {
     // 4.0.0. Detects a weak link in the tree. Sent only when some point has sub-points: asked of a flat
     // list it answers about 0.9 by default.
     key: 'sub_support_backs',
@@ -173,12 +193,16 @@ export const JEV_REVIEW_QUESTIONS: readonly ReviewQuestionEntry[] = [
     // 3.1.0: only the subject's own downsides count. The 3.0.0 wording also credited bad outcomes of
     // rejecting the subject or of an alternative, so an argument made only of the other side's costs
     // read as having considered a downside.
+    // 4.1.0: names sub-points at any depth and an opposing view, and only an opposing view that gives a
+    // reason counts. Probes: a bare "Some people disagree" fell from 0.88 to 0.02, a rival proposal
+    // with no criticism from 0.49 to 0.07; real downsides (a counterpoint with sub-points, a cost only
+    // in a sub-point, "critics argue ... because") stayed at 0.99.
     question: ({ subject }) => ({
       type: 'noul',
-      instructions: `Does \`${subject}\` or any item in \`support\` mention a cost or risk of what \`${subject}\` proposes, an objection to \`${subject}\`, or a situation in which it would not work or hold? Bad outcomes of rejecting \`${subject}\`, or of an alternative to it, do not count.`,
+      instructions: `Look at \`${subject}\` and every item in \`support\`, including sub-points nested in an item's own \`support\`. Does any of them raise a cost or risk of what \`${subject}\` proposes, an objection or opposing view on \`${subject}\`, or a situation in which it would not work or hold? An opposing view counts when it gives a reason against \`${subject}\`; only noting that some people disagree does not. Bad outcomes of rejecting \`${subject}\`, or of an alternative to it, do not count.`,
       criteria: {
-        true: `At least one cost, risk, objection or limiting condition of the ${subject} itself is written out, as a statement or as a question that raises it`,
-        false: `The only bad outcomes mentioned belong to rejecting the ${subject} or to an alternative, or there are none`,
+        true: `At least one cost, risk, objection, opposing view or limiting condition of the ${subject} itself is written out, at any depth, as a statement or as a question that raises it`,
+        false: `There are none, or the only bad outcomes mentioned belong to rejecting the ${subject} or to an alternative, or a disagreement is noted with no reason given`,
       },
     }),
   },

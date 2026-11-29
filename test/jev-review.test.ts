@@ -178,8 +178,11 @@ const V3_1_KEYS = [
   'circular_reasoning',
 ];
 
-/** A flat unit with default options (4.0.0): the 3.1.0 keys plus `objection_answered`, which follows `considers_downside`. */
-const FLAT_KEYS = [...V3_1_KEYS, 'objection_answered'];
+/**
+ * A flat unit with default options: the 3.1.0 keys, `objection_answered` (4.0.0, follows
+ * `considers_downside`) and `points_for` (4.1.0, two or more points).
+ */
+const FLAT_KEYS = [...V3_1_KEYS, 'objection_answered', 'points_for'];
 
 const SCHEME_KEYS = [
   'scheme',
@@ -417,12 +420,13 @@ describe('buildReviewRequest', () => {
         'false_dilemma',
         'slippery_slope',
         'circular_reasoning',
+        'points_for',
       ].sort(),
     );
     expect(Object.keys(questions).some((key) => /_c\d+$/.test(key))).toBe(false);
   });
 
-  it('has exactly the 3.1.0 question keys plus objection_answered with default options for a flat unit', () => {
+  it('has exactly the 3.1.0 question keys plus objection_answered and points_for with default options for a flat unit', () => {
     for (const unit of [IDEA_UNIT, CONCLUSION_UNIT]) {
       const { questions } = buildReviewRequest(unit);
       expect(Object.keys(questions).sort()).toEqual([...FLAT_KEYS].sort());
@@ -510,6 +514,29 @@ describe('buildReviewRequest', () => {
       'Do the statements in `support` back `idea` only by relying on each other in a circle?',
     );
     expect(questions.support_backs_idea?.instructions).toContain('the statements in `support`');
+  });
+
+  it('sends points_for only with two or more points, with its three fixed options', () => {
+    const [first] = STATE_EXAMPLE_UNIT.support as [ReviewNode, ReviewNode, ReviewNode];
+    const asked = buildReviewRequest(STATE_EXAMPLE_UNIT).questions.points_for;
+    expect(asked?.type).toBe('choice');
+    expect(asked && 'criteria' in asked ? Object.keys(asked.criteria ?? {}) : []).toEqual([
+      'none',
+      'one',
+      'two_or_more',
+    ]);
+    expect(asked?.instructions).toContain('`idea`');
+    const one: ReviewUnit = { ...STATE_EXAMPLE_UNIT, support: [first] };
+    expect(buildReviewRequest(one).questions.points_for).toBeUndefined();
+  });
+
+  it('asks considers_downside about sub-points and opposing views that give a reason', () => {
+    const { questions } = buildReviewRequest(STATE_EXAMPLE_UNIT);
+    const text = questions.considers_downside?.instructions ?? '';
+    expect(text).toContain('including sub-points nested');
+    expect(text).toContain('opposing view');
+    expect(text).toContain('only noting that some people disagree does not');
+    expect(text).toContain('of an alternative to it, do not count');
   });
 
   it('sends support_repeats only with two or more supporting statements', () => {
@@ -841,15 +868,16 @@ describe('buildReviewRequest: the argument as a tree (4.0.0)', () => {
 
   it('asks the sub-point questions in order after support_backs_idea, and objection_answered after considers_downside', () => {
     const keys = keysOf(FIXTURE_F);
-    expect(keys.slice(0, 6)).toEqual([
+    expect(keys.slice(0, 7)).toEqual([
       'answers_question',
       'support_backs_idea',
+      'points_for',
       'sub_support_backs',
       'weak_item',
       'support_checkable',
       'considers_downside',
     ]);
-    expect(keys[6]).toBe('objection_answered');
+    expect(keys[7]).toBe('objection_answered');
   });
 
   it('adds the scheme questions on a tree with includeScheme, unchanged', () => {
@@ -871,8 +899,8 @@ describe('stripSymthinkGlyphs', () => {
 });
 
 describe('JEV_QUESTION_SET_VERSION', () => {
-  it('is 4.0.0', () => {
-    expect(JEV_QUESTION_SET_VERSION).toBe('4.0.0');
+  it('is 4.1.0', () => {
+    expect(JEV_QUESTION_SET_VERSION).toBe('4.1.0');
   });
 });
 
@@ -930,7 +958,8 @@ describe('JEV_REVIEW_QUESTIONS', () => {
   it('marks the minimum supporting count and the conditional entries', () => {
     expect(JEV_REVIEW_QUESTIONS.some((item) => 'ideaUnitOnly' in item)).toBe(false);
     expect(byKey('support_repeats')?.minSupporting).toBe(2);
-    expect(JEV_REVIEW_QUESTIONS.filter((item) => item.minSupporting !== undefined)).toHaveLength(3);
+    expect(byKey('points_for')?.minSupporting).toBe(2);
+    expect(JEV_REVIEW_QUESTIONS.filter((item) => item.minSupporting !== undefined)).toHaveLength(4);
     expect(byKey('sub_support_backs')?.requiresSubPoints).toBe(true);
     expect(byKey('weak_item')?.sentWith).toBe('sub_support_backs');
     expect(byKey('objection_answered')?.sentWith).toBe('considers_downside');
