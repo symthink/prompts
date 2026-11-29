@@ -74,6 +74,10 @@ export type ReviewQuestionEntry = {
  * jev-argument-tree-probe-2026-11-25.md) and their wording is the probe's, word for word. The 3.2.0
  * scheme, structure and critical entries are carried over unchanged.
  *
+ * 4.1.0: `considers_downside` reworded and `points_for` added. 4.2.0: `support_repeats` compares points
+ * only, not a sub-point with its parent, and `question_leading` says naming a goal is not leading
+ * (probes 2026-11-29).
+ *
  * Wording is matched word for word to the JSON; a snapshot test makes any change deliberate.
  */
 
@@ -225,31 +229,42 @@ export const JEV_REVIEW_QUESTIONS: readonly ReviewQuestionEntry[] = [
   },
   {
     key: 'support_repeats',
-    // Yes ("two statements make the same point") is the criticism.
+    // Yes ("two points make the same point") is the criticism.
+    // 4.2.0: compares only the points (top-level items, or the items inside a grouping heading), and says
+    // a sub-point that backs or replies to its parent, or a reply to a con, is not a repeat. With the 4.1.0
+    // wording ("statements") sub-points inflated clean trees: a clean Pros/Cons tree with replies scored
+    // 0.47 to 0.54 (0.18 without sub-points). Probe 2026-11-29: clean trees 0.13 to 0.28, real repeats
+    // 0.86 to 0.97 (see src/jev/README.md).
     polarity: 'flag',
     kind: 'rubric',
     enabled: true,
     minSupporting: 2,
     question: {
       type: 'noul',
-      instructions: 'Do two or more statements in `support` make the same point in different words?',
+      instructions:
+        'Compare the points in `support`: the top-level items, or the items inside a grouping heading such as "Pros" or "Cons". Do two or more of those points make the same point in different words? A sub-point that explains, backs or replies to the item it sits under is not a repeat of that item, and a reply to a con is not a repeat of a pro.',
       criteria: {
-        true: 'At least two statements could be merged without losing a reason',
-        false: 'Each statement adds something the others do not',
+        true: 'At least two points could be merged without losing a reason',
+        false: 'Each point adds something the others do not',
       },
     },
   },
   {
     key: 'question_leading',
+    // 4.2.0: naming a goal and asking how to reach it is not leading. Without that sentence a neutral
+    // "How should X reduce Y?" scored 0.38 to 0.63, near the 0.7 note line. Probe 2026-11-29: neutral
+    // and factual questions 0.09 to 0.21, a question that builds in its answer 0.78, loaded or
+    // presupposing questions 0.93 to 0.95 (see src/jev/README.md).
     polarity: 'flag',
     kind: 'rubric',
     enabled: true,
     question: {
       type: 'noul',
-      instructions: 'Does the wording of `question` assume or push a particular answer?',
+      instructions:
+        'Does the wording of `question` assume or push a particular answer? Naming a goal and asking how to reach it is not leading. A question is leading when it builds in a particular answer or way of reaching the goal, assumes something disputed is true, or uses loaded words.',
       criteria: {
-        true: 'It takes a conclusion for granted, or uses wording that favours one answer',
-        false: 'It asks without taking an answer for granted. A plain factual question counts here',
+        true: 'It takes a conclusion for granted, builds in an answer, or uses wording that favours one answer',
+        false: 'It asks without taking an answer for granted. A plain factual question, or one that only names a goal, counts here',
       },
     },
   },

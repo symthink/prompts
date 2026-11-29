@@ -166,8 +166,8 @@ always `idea`) and, for entries built per request, the request's `ReviewQuestion
 - `logOnly`: the answer is stored in `argument_reviews.answers` but never shown to the author
   (`cq_cons_value`).
 
-**Tree questions (4.0.0).** Three rubric entries, with the wording probed on 2026-11-25 (see the Jev
-argument-tree probe in the research folder):
+**Tree questions (4.0.0).** Three rubric entries, probed against Jev (results in
+[`src/jev/README.md`](src/jev/README.md)):
 
 - `sub_support_backs` (Noul): does each point that has sub-points get backed by them? A heading
   (Pros / Cons) needs no backing. Sent **only when some point has sub-points**: on a flat list it answers
@@ -185,13 +185,11 @@ fallacies: `scheme` (Choice: `consequences`, `cause_to_effect`, `expert_opinion`
 `structure` (Choice: `convergent`, `linked`, `serial`, `mixed`), `support_ordered` and
 `conclusion_restates`; and ten critical questions (`cq_cons_*`, `cq_cause_*`, `cq_exp_*`) for the three
 schemes. Everything comes back in the same answers blob; there is no separate classification request.
-The wording was probed against Jev on 2026-11-24 (22 units, see the scheme-aware review research) and
-has not had a labelled run.
+The wording was probed against Jev on 22 arguments (results in [`src/jev/README.md`](src/jev/README.md))
+and has not had a labelled run.
 
-The set is the merged question set from the support-unit review research
-(`JEV_QUESTION_SET_VERSION` `4.0.0`). Most of its wording has **not yet been run in the playground**.
-The exception is `considers_downside`, reworded in `3.1.0` so that bad outcomes of rejecting the
-subject, or of an alternative, no longer count as a downside, and run against every test case.
+**What each question is for, and the tests behind the lines Symthink reads answers at**, are in
+[`src/jev/README.md`](src/jev/README.md). The current set is `JEV_QUESTION_SET_VERSION` `4.2.0`.
 `idea_compound` and `hasty_generalisation` ship **disabled**.
 
 To enable a disabled question, set `enabled: true` on its entry in `JEV_REVIEW_QUESTIONS`

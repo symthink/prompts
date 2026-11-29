@@ -539,6 +539,29 @@ describe('buildReviewRequest', () => {
     expect(text).toContain('of an alternative to it, do not count');
   });
 
+  it('asks question_leading not to count naming a goal as leading', () => {
+    const { questions } = buildReviewRequest(STATE_EXAMPLE_UNIT);
+    const asked = questions.question_leading;
+    expect(asked?.instructions).toContain('Naming a goal and asking how to reach it is not leading.');
+    expect(asked?.instructions).toContain('builds in a particular answer or way of reaching the goal');
+    expect(asked?.criteria).toEqual({
+      true: 'It takes a conclusion for granted, builds in an answer, or uses wording that favours one answer',
+      false: 'It asks without taking an answer for granted. A plain factual question, or one that only names a goal, counts here',
+    });
+  });
+
+  it('asks support_repeats to compare points, not a sub-point with the item above it', () => {
+    const { questions } = buildReviewRequest(STATE_EXAMPLE_UNIT);
+    const asked = questions.support_repeats;
+    expect(asked?.instructions).toContain('the items inside a grouping heading');
+    expect(asked?.instructions).toContain('is not a repeat of that item');
+    expect(asked?.instructions).toContain('a reply to a con is not a repeat of a pro');
+    expect(asked?.criteria).toEqual({
+      true: 'At least two points could be merged without losing a reason',
+      false: 'Each point adds something the others do not',
+    });
+  });
+
   it('sends support_repeats only with two or more supporting statements', () => {
     const [first, , third] = STATE_EXAMPLE_UNIT.support as [ReviewNode, ReviewNode, ReviewNode];
 
@@ -899,8 +922,8 @@ describe('stripSymthinkGlyphs', () => {
 });
 
 describe('JEV_QUESTION_SET_VERSION', () => {
-  it('is 4.1.0', () => {
-    expect(JEV_QUESTION_SET_VERSION).toBe('4.1.0');
+  it('is 4.2.0', () => {
+    expect(JEV_QUESTION_SET_VERSION).toBe('4.2.0');
   });
 });
 

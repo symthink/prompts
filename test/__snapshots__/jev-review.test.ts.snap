@@ -198,18 +198,18 @@ exports[`JEV_REVIEW_QUESTIONS > matches the enabled question set snapshot (wordi
   {
     "claim": {
       "criteria": {
-        "false": "Each statement adds something the others do not",
-        "true": "At least two statements could be merged without losing a reason",
+        "false": "Each point adds something the others do not",
+        "true": "At least two points could be merged without losing a reason",
       },
-      "instructions": "Do two or more statements in \`support\` make the same point in different words?",
+      "instructions": "Compare the points in \`support\`: the top-level items, or the items inside a grouping heading such as "Pros" or "Cons". Do two or more of those points make the same point in different words? A sub-point that explains, backs or replies to the item it sits under is not a repeat of that item, and a reply to a con is not a repeat of a pro.",
       "type": "noul",
     },
     "idea": {
       "criteria": {
-        "false": "Each statement adds something the others do not",
-        "true": "At least two statements could be merged without losing a reason",
+        "false": "Each point adds something the others do not",
+        "true": "At least two points could be merged without losing a reason",
       },
-      "instructions": "Do two or more statements in \`support\` make the same point in different words?",
+      "instructions": "Compare the points in \`support\`: the top-level items, or the items inside a grouping heading such as "Pros" or "Cons". Do two or more of those points make the same point in different words? A sub-point that explains, backs or replies to the item it sits under is not a repeat of that item, and a reply to a con is not a repeat of a pro.",
       "type": "noul",
     },
     "key": "support_repeats",
@@ -220,18 +220,18 @@ exports[`JEV_REVIEW_QUESTIONS > matches the enabled question set snapshot (wordi
   {
     "claim": {
       "criteria": {
-        "false": "It asks without taking an answer for granted. A plain factual question counts here",
-        "true": "It takes a conclusion for granted, or uses wording that favours one answer",
+        "false": "It asks without taking an answer for granted. A plain factual question, or one that only names a goal, counts here",
+        "true": "It takes a conclusion for granted, builds in an answer, or uses wording that favours one answer",
       },
-      "instructions": "Does the wording of \`question\` assume or push a particular answer?",
+      "instructions": "Does the wording of \`question\` assume or push a particular answer? Naming a goal and asking how to reach it is not leading. A question is leading when it builds in a particular answer or way of reaching the goal, assumes something disputed is true, or uses loaded words.",
       "type": "noul",
     },
     "idea": {
       "criteria": {
-        "false": "It asks without taking an answer for granted. A plain factual question counts here",
-        "true": "It takes a conclusion for granted, or uses wording that favours one answer",
+        "false": "It asks without taking an answer for granted. A plain factual question, or one that only names a goal, counts here",
+        "true": "It takes a conclusion for granted, builds in an answer, or uses wording that favours one answer",
       },
-      "instructions": "Does the wording of \`question\` assume or push a particular answer?",
+      "instructions": "Does the wording of \`question\` assume or push a particular answer? Naming a goal and asking how to reach it is not leading. A question is leading when it builds in a particular answer or way of reaching the goal, assumes something disputed is true, or uses loaded words.",
       "type": "noul",
     },
     "key": "question_leading",
