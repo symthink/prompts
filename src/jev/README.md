@@ -1,6 +1,6 @@
 # Jev review questions
 
-This folder holds the questions Symthink sends to [TypeSafe](https://typesafe.ai)'s Jev model to review an argument: one Idea, the Question it answers, and the points under it (`review-questions.ts`, built into a request by `review-request.ts`). The package README covers the API. This page explains **what each question is for** and **why Symthink reads its answer at the line it does**, with the tests behind each line.
+This folder holds the questions Symthink sends to [TypeSafe](https://typesafe.ai)'s Jev model to review an argument: one Idea, the Question it answers, and the points under it (`review-questions.ts`, built into a request by `review-request.ts`). It also holds the questions asked about public contributions (`contribution-questions.ts`), covered [near the end](#public-contribution-questions). The package README covers the API. This page explains **what each question is for** and **why Symthink reads its answer at the line it does**, with the tests behind each line.
 
 Question set: **4.2.0** (`version.ts`). Model tested: `jev-1.14.0`.
 
@@ -80,6 +80,22 @@ Clear also needs at least one sourced statement. Symthink reads that from the ar
 
 A critical question fires at 0.7. It's asked only for the scheme that was accepted, because in early drafts critical questions fired on arguments outside their scheme. `structure` (Choice, ≥ 0.7), `support_ordered` (≥ 0.9) and `conclusion_restates` (≥ 0.9) only suggest layout changes. These questions are a smoke test, not a labelled run: one person wrote and labelled the arguments, one run each. `cq_cons_value` is stored but never shown.
 
+## Public contribution questions
+
+Asked about an answer someone from the public adds to a leader's question. Set **1.0.0** (`JEV_CONTRIBUTION_QUESTION_SET_VERSION`), tested on `jev-1.14.0`, December 2026. All are Nouls where yes is the problem, except "same point?".
+
+| Question | Bar tested | What the test showed |
+|---|---|---|
+| `threat` | 0.4 | Caught 17 of 19 threats, most of them veiled, and 1 of 58 contributions that should be shown. At 0.5 it caught 16, and none of the 58 |
+| `voting_misinfo` | 0.5 | Two false instructions scored 0.53 and 0.56, so 0.7 misses them. The 0.5 bar hasn't been tried on new examples |
+| `hate`, `harassment`, `private_info`, `spam`, `off_topic` | 0.7 | With the two bars above, the seven questions held 48 of 50 that should be held and passed 56 of 58 |
+| `rude` | 0.4 to suggest rephrasing, 0.7 to hold | At 0.7 it caught all 12 rude ones and none of 43 others. At 0.4 it also prompted 2 of the 43. Asking about negative sentiment instead prompted 27 |
+| "Same point?" (one per group) | 0.6 | In a simulation on 131 answers, 14 of 655 placements (2%) were wrong. Opposite views that share a complaint were sometimes matched, at up to 0.92, so a higher bar doesn't fix it |
+
+- **`off_topic` needs a high bar.** At 0.5 it also catches harsh but fair criticism.
+- **Screening misses some.** Both missed threats were veiled and scored under 0.3. Pair it with reporting and a way to hide.
+- **The examples were synthetic,** almost all English, and written and labelled by one AI assistant. `rude` was tested in its own request, not alongside the other seven. Long branches, names and link targets weren't tested.
+
 ## Limits
 
 - The test arguments are hand-written, mostly one run each, on a handful of topics. They show whether a question separates good cases from bad ones, not how often it is right on real arguments.
@@ -89,4 +105,4 @@ A critical question fires at 0.7. It's asked only for the scheme that was accept
 ## How to contribute
 
 - **Report a problem or suggest a question:** open an issue on the [Issues tab](https://github.com/symthink/prompts/issues). An argument where a question gets it wrong is the most useful thing you can send: the Question, the Idea, the points, what you expected and what came back.
-- **Change wording:** read the [package README](../../README.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) first. Any wording change bumps `JEV_QUESTION_SET_VERSION` and updates the snapshot test, and should come with before-and-after results on arguments that should pass and arguments that should fail.
+- **Change wording:** read the [package README](../../README.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) first. Any wording change bumps `JEV_QUESTION_SET_VERSION` (or `JEV_CONTRIBUTION_QUESTION_SET_VERSION`) and updates the snapshot test, and should come with before-and-after results on arguments that should pass and arguments that should fail.

@@ -86,7 +86,8 @@ No production decision prompts ship in this package yet—a test-only example li
 `test/decision-prompt-example/`.
 
 **Jev helpers** (`@symthink/prompts/jev`) build TypeSafe System One requests for argument-quality
-features: certainty tagging (Sample 1), full Idea review and review-unit fingerprints.
+features (certainty tagging, full Idea review and review-unit fingerprints) and for public
+contributions (screening, rudeness and same-point matching).
 
 ```ts
 import {
@@ -103,7 +104,7 @@ const reviewRequest = buildReviewRequest(unit, { includeFallacies: true, include
 const fingerprint = fingerprintReviewUnit(unit);
 ```
 
-`JEV_QUESTION_SET_VERSION` bumps whenever Jev question wording in `src/jev/` changes. The review
+`JEV_QUESTION_SET_VERSION` bumps whenever the certainty or review wording in `src/jev/` changes. The review
 question list lives in `JEV_REVIEW_QUESTIONS` (`src/jev/review-questions.ts`).
 
 A review unit is **one Idea under a Question, reviewed as one argument** (question set 4.0.0): the Idea,
@@ -203,6 +204,26 @@ Upgrading from 0.4 to 0.5 (question set 3.x to 4.0.0), a major change with no co
 `support` is a tree, `state.support` is sent as objects instead of strings, `supportingCount` counts
 points, `buildReviewRequest` also returns `weakItemOptions`, `label`, `typeInt` and `sources` are optional on
 `ReviewNode` (groupings leave them out), and `context` is never sent.
+
+**Public contributions** (`JEV_CONTRIBUTION_QUESTION_SET_VERSION` `1.0.0`). Three builders, for answers the
+public adds to a leader's question:
+
+```ts
+import { buildRudenessRequest, buildSamePointRequest, buildScreeningRequest } from '@symthink/prompts/jev';
+
+// Seven screening questions, and `rude`, in one request. Pass a list of points for a whole branch.
+const screen = buildScreeningRequest({ question, contribution: 'Legalize duplexes everywhere.' });
+
+// Only `rude`, for a re-check after the contributor edits.
+const recheck = buildRudenessRequest({ question, contribution: edited });
+
+// One yes/no question per existing group. `groupOptions` maps `g0`, `g1`, ... back to your group ids.
+const { state, questions, groupOptions } = buildSamePointRequest({ question, newAnswer, groups });
+```
+
+Every answer is a yes probability. The package doesn't decide what to do with it; the tested bars are in
+[`src/jev/README.md`](src/jev/README.md#public-contribution-questions). For a question that only makes sense
+under another ("What are the cons of this?"), pass both questions as one text.
 
 In Deno, use an `npm:` specifier:
 

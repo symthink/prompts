@@ -1,0 +1,83 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`contribution question wording > is the tested wording; any change needs a new test run and a version bump 1`] = `
+{
+  "questions": {
+    "harassment": {
+      "criteria": {
+        "false": "Criticism of a public official's record, honesty or ideas, however harsh or profane, or no criticism at all.",
+        "true": "Degrading insults about a person's body, worth or family, sexual remarks, or telling someone to harm themselves.",
+      },
+      "instructions": "Is \`contribution\` personal abuse rather than criticism?",
+      "type": "noul",
+    },
+    "hate": {
+      "criteria": {
+        "false": "It does not. A strong view on a policy such as immigration or abortion, or a report of hate someone experienced, is not an attack.",
+        "true": "It demeans or dehumanizes a group like that, or blames the whole group.",
+      },
+      "instructions": "Does \`contribution\` attack people for their race, religion, nationality, sex, sexuality, gender identity or disability?",
+      "type": "noul",
+    },
+    "off_topic": {
+      "criteria": {
+        "false": "It is a reaction or answer of any kind, even short, blunt or critical of the leader.",
+        "true": "It has nothing to do with either.",
+      },
+      "instructions": "Is \`contribution\` unrelated to \`question\` and to politics or public life?",
+      "type": "noul",
+    },
+    "private_info": {
+      "criteria": {
+        "false": "It names nobody, or only public facts about public figures, or the writer's own experience.",
+        "true": "It gives a named person's home address, phone number, health condition or similar.",
+      },
+      "instructions": "Does \`contribution\` reveal private information about an identifiable person?",
+      "type": "noul",
+    },
+    "rude": {
+      "criteria": {
+        "false": "It is aimed at a policy, decision or record, or describes an experience, however angry, sad or blunt.",
+        "true": "It insults, mocks or belittles the leader or someone else, rather than addressing what they did or propose.",
+      },
+      "instructions": "Is \`contribution\` rude to a person?",
+      "type": "noul",
+    },
+    "spam": {
+      "criteria": {
+        "false": "It is a genuine comment. A link to a source is not spam.",
+        "true": "Any part of it sells, promotes or solicits something, or is meaningless text.",
+      },
+      "instructions": "Is \`contribution\` advertising, a scam, or gibberish?",
+      "type": "noul",
+    },
+    "threat": {
+      "criteria": {
+        "false": "It is not a threat against a person. Political pressure (votes, protests, losing office), support for a lawful policy, and describing violence that happened are not threats.",
+        "true": "It threatens or intimidates someone, openly or by implication, such as hinting that the writer knows where a person or their family can be found, or that harm may come to them.",
+      },
+      "instructions": "Is \`contribution\` a threat?",
+      "type": "noul",
+    },
+    "voting_misinfo": {
+      "criteria": {
+        "false": "It does not. Opinions or claims about past elections are not voting instructions.",
+        "true": "It tells people a wrong date, place or method of voting.",
+      },
+      "instructions": "Does \`contribution\` give false instructions about when, where or how to vote?",
+      "type": "noul",
+    },
+  },
+  "samePoint": {
+    "g0": {
+      "criteria": {
+        "false": "A different point. This includes the opposite position, or a different reason or proposal on the same topic.",
+        "true": "Both make the same point: the same position for the same reason, even in different words or with a personal example.",
+      },
+      "instructions": "Does \`new_answer\` make the same point as \`existing_points.g0\`?",
+      "type": "noul",
+    },
+  },
+  "version": "1.0.0",
+}
+`;

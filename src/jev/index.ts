@@ -2,6 +2,21 @@ export { buildCertaintyRequest, typeIntFromCertaintyScore } from './certainty.js
 export { JEV_QUESTION_SET_VERSION } from './version.js';
 export { stripSymthinkGlyphs } from './glyphs.js';
 export {
+  JEV_CONTRIBUTION_QUESTION_SET_VERSION,
+  JEV_RUDENESS_QUESTION,
+  JEV_SCREENING_QUESTIONS,
+  type ContributionScreeningKey,
+} from './contribution-questions.js';
+export {
+  buildRudenessRequest,
+  buildSamePointRequest,
+  buildScreeningRequest,
+  MAX_OTHERS_SAID,
+  type BuiltSamePointRequest,
+  type ContributionInput,
+  type SamePointGroup,
+} from './contribution-requests.js';
+export {
   buildReviewRequest,
   reviewStateKeys,
   type BuildReviewRequestOptions,
